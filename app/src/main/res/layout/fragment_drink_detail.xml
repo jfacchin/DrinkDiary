@@ -1,359 +1,298 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/drink_cream">
-
+    android:background="#FFF9E8">
     <ScrollView
         android:id="@+id/detailScrollView"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:fillViewport="true"
-        app:layout_constraintBottom_toTopOf="@id/detailBottomBar"
-        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
-
+        app:layout_constraintEnd_toEndOf="parent"
+        android:fillViewport="true">
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingStart="24dp"
-            android:paddingTop="18dp"
-            android:paddingEnd="24dp"
-            android:paddingBottom="24dp">
+            android:paddingHorizontal="22dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="28dp">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnBack"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="&#8592;  My Drinks"
+                android:textAllCaps="false"
+                android:minHeight="48dp"
+                android:paddingHorizontal="0dp"
+                android:textColor="#56372C"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:backgroundTint="@android:color/transparent"
+                android:layout_marginBottom="10dp" />
 
             <TextView
                 android:id="@+id/detailTitleText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Drink Details"
-                android:textColor="@color/drink_brown"
+                android:textColor="#56372C"
                 android:textSize="30sp"
-                android:textStyle="bold" />
+                android:includeFontPadding="false"
+                android:text="Drink Details"
+                android:visibility="gone" />
 
-            <!-- Original watercolor and photo treatment -->
-
-            <FrameLayout
+            <!-- Keep the saved photo and placeholder in the same frame. -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
-                android:layout_height="170dp"
-                android:layout_marginTop="6dp">
+                android:layout_height="270dp"
+                app:cardBackgroundColor="#D9E1B9"
+                app:cardCornerRadius="26dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp">
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+                    <ImageView
+                        android:layout_width="108dp"
+                        android:layout_height="108dp"
+                        android:layout_gravity="center"
+                        android:alpha="0.25"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_launcher_foreground"
+                        app:tint="#56372C" />
 
-                <ImageView
-                    android:layout_width="300dp"
-                    android:layout_height="145dp"
-                    android:layout_gravity="center"
-                    android:alpha="0.85"
-                    android:contentDescription="@null"
-                    android:importantForAccessibility="no"
-                    android:scaleType="fitXY"
-                    android:src="@drawable/watercolor_swoosh_wide" />
-
-                <com.google.android.material.card.MaterialCardView
-                    android:layout_width="105dp"
-                    android:layout_height="135dp"
-                    android:layout_gravity="center"
-                    app:cardBackgroundColor="@color/drink_sage"
-                    app:cardCornerRadius="30dp"
-                    app:cardElevation="0dp">
-
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/detailPhoto"
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent">
-
-                        <!-- Placeholder shown when no saved photo exists -->
-
-                        <ImageView
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:contentDescription="@null"
-                            android:importantForAccessibility="no"
-                            android:padding="20dp"
-                            android:scaleType="fitCenter"
-                            android:src="@drawable/ic_launcher_foreground"
-                            app:tint="@color/drink_brown" />
-
-                        <!-- Required saved-photo ID -->
-
-                        <ImageView
-                            android:id="@+id/detailPhoto"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:contentDescription="Drink photo"
-                            android:scaleType="centerCrop"
-                            android:visibility="gone"
-                            tools:visibility="visible" />
-
-                    </FrameLayout>
-
-                </com.google.android.material.card.MaterialCardView>
-
-            </FrameLayout>
-
-            <!-- Original rounded information-card style -->
+                        android:layout_height="match_parent"
+                        android:contentDescription="Drink photo"
+                        android:scaleType="centerCrop"
+                        android:visibility="gone" />
+                </FrameLayout>
+            </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/detailInformationCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/drink_tan"
-                app:cardCornerRadius="32dp"
+                app:cardBackgroundColor="@android:color/transparent"
+                app:cardCornerRadius="0dp"
                 app:cardElevation="0dp"
-                app:strokeColor="@color/drink_sage"
-                app:strokeWidth="1dp">
-
+                app:strokeWidth="0dp">
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="18dp">
-
-                    <!-- Original delete-button styling -->
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/buttonDeleteDrink"
-                        android:layout_width="44dp"
-                        android:layout_height="44dp"
-                        android:layout_gravity="end"
-                        android:contentDescription="Delete drink"
-                        android:gravity="center"
-                        android:minHeight="0dp"
-                        android:minWidth="0dp"
-                        android:padding="0dp"
-                        android:text="&#215;"
-                        android:textColor="@color/drink_white"
-                        android:textSize="27sp"
-                        app:backgroundTint="@color/drink_caramel"
-                        app:cornerRadius="22dp" />
-
-                    <!-- Required drink-name ID -->
-
+                    android:orientation="vertical">
                     <TextView
                         android:id="@+id/detailName"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/drink_brown"
-                        android:textSize="22sp"
+                        android:textColor="#56372C"
+                        android:textSize="31sp"
+                        android:includeFontPadding="false"
+                        android:layout_marginTop="18dp"
+                        android:layout_marginBottom="12dp"
                         android:textStyle="bold"
                         tools:text="Earl Grey Matcha" />
-
-                    <!-- Required rating ID -->
-
-                    <TextView
-                        android:id="@+id/detailRating"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:textColor="@color/drink_brown"
-                        android:textSize="20sp"
-                        android:textStyle="bold"
-                        tools:text="★★★★☆" />
-
-                    <!-- Required cafe ID -->
 
                     <TextView
                         android:id="@+id/detailCafe"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="18dp"
-                        android:textColor="@color/drink_brown"
-                        android:textSize="15sp"
+                        android:textColor="#56372C"
+                        android:textSize="17sp"
+                        android:includeFontPadding="false"
+                        android:paddingTop="5dp"
+                        android:paddingBottom="5dp"
                         tools:text="Cafe: Tastea Cafe" />
-
-                    <!-- Required type ID -->
 
                     <TextView
                         android:id="@+id/detailType"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:textColor="@color/drink_brown"
-                        android:textSize="15sp"
+                        android:textColor="#56372C"
+                        android:textSize="17sp"
+                        android:includeFontPadding="false"
+                        android:paddingTop="5dp"
+                        android:paddingBottom="5dp"
                         tools:text="Type: Matcha" />
-
-                    <!-- Required price ID -->
 
                     <TextView
                         android:id="@+id/detailPrice"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:textColor="@color/drink_brown"
-                        android:textSize="15sp"
-                        tools:text="Price: $8.50" />
+                        android:textColor="#56372C"
+                        android:textSize="17sp"
+                        android:includeFontPadding="false"
+                        android:paddingTop="5dp"
+                        android:paddingBottom="5dp"
+                        tools:text="Price: $5.50" />
 
-                    <!-- Styled Notes and Would Order Again row -->
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="120dp"
-                        android:layout_marginTop="20dp"
-                        android:orientation="horizontal">
-
-                        <com.google.android.material.card.MaterialCardView
-                            android:id="@+id/detailNotesCard"
-                            android:layout_width="0dp"
-                            android:layout_height="match_parent"
-                            android:layout_marginEnd="6dp"
-                            android:layout_weight="1"
-                            app:cardBackgroundColor="@color/drink_caramel"
-                            app:cardCornerRadius="22dp"
-                            app:cardElevation="0dp">
-
-                            <!-- Required notes ID -->
-
-                            <TextView
-                                android:id="@+id/detailNotes"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:gravity="center"
-                                android:maxLines="5"
-                                android:padding="12dp"
-                                android:textColor="@color/drink_white"
-                                android:textSize="12sp"
-                                tools:text="Notes: Nice Earl Grey flavor" />
-
-                        </com.google.android.material.card.MaterialCardView>
-
-                        <com.google.android.material.card.MaterialCardView
-                            android:id="@+id/detailWouldOrderAgainCard"
-                            android:layout_width="0dp"
-                            android:layout_height="match_parent"
-                            android:layout_marginStart="6dp"
-                            android:layout_weight="1"
-                            app:cardBackgroundColor="@color/drink_sage"
-                            app:cardCornerRadius="22dp"
-                            app:cardElevation="0dp">
-
-                            <!-- Required Would Order Again ID -->
-
-                            <TextView
-                                android:id="@+id/detailOrderAgain"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:gravity="center"
-                                android:padding="12dp"
-                                android:textColor="@color/drink_brown"
-                                android:textSize="13sp"
-                                android:textStyle="bold"
-                                tools:text="Would order again: Yes" />
-
-                        </com.google.android.material.card.MaterialCardView>
-
-                    </LinearLayout>
-
-                    <!-- Required allergens ID -->
-
-                    <com.google.android.material.card.MaterialCardView
+                    <TextView
+                        android:id="@+id/detailRating"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
-                        app:cardBackgroundColor="@color/drink_sage"
-                        app:cardCornerRadius="18dp"
-                        app:cardElevation="0dp">
+                        android:textColor="#CB7F55"
+                        android:textSize="29sp"
+                        android:includeFontPadding="false"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginBottom="10dp"
+                        tools:text="★★★★☆" />
 
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/detailWouldOrderAgainCard"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:cardBackgroundColor="#D9E1B9"
+                        app:cardCornerRadius="24dp"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="0dp">
                         <TextView
-                            android:id="@+id/detailAllergens"
-                            android:layout_width="match_parent"
+                            android:id="@+id/detailOrderAgain"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:padding="14dp"
-                            android:textColor="@color/drink_brown"
+                            android:textColor="#56372C"
                             android:textSize="14sp"
-                            tools:text="Allergens: None recorded" />
-
+                            android:includeFontPadding="false"
+                            android:paddingHorizontal="18dp"
+                            android:paddingVertical="10dp"
+                            android:textStyle="bold"
+                            tools:text="Would order again: Yes" />
                     </com.google.android.material.card.MaterialCardView>
 
-                    <!-- Required GPS location ID -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="#56372C"
+                        android:textSize="22sp"
+                        android:includeFontPadding="false"
+                        android:text="Allergens"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginBottom="9dp"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:cardBackgroundColor="#D9E1B9"
+                        app:cardCornerRadius="24dp"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="0dp">
+                        <TextView
+                            android:id="@+id/detailAllergens"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="#56372C"
+                            android:textSize="14sp"
+                            android:includeFontPadding="false"
+                            android:paddingHorizontal="18dp"
+                            android:paddingVertical="9dp"
+                            tools:text="Allergens: Milk" />
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="#56372C"
+                        android:textSize="22sp"
+                        android:includeFontPadding="false"
+                        android:text="Notes"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginBottom="9dp"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/detailNotesCard"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:cardBackgroundColor="#FFFCF3"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="1dp"
+                        app:strokeColor="#2E56372C">
+                        <TextView
+                            android:id="@+id/detailNotes"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="#56372C"
+                            android:textSize="16sp"
+                            android:includeFontPadding="false"
+                            android:padding="16dp"
+                            tools:text="Notes: Creamy and lightly sweet." />
+                    </com.google.android.material.card.MaterialCardView>
 
                     <TextView
                         android:id="@+id/detailLocation"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:textColor="@color/drink_brown"
+                        android:textColor="#56372C"
                         android:textSize="13sp"
+                        android:includeFontPadding="false"
+                        android:layout_marginTop="16dp"
                         tools:text="Location: Not added" />
-
-                    <!-- Required date ID -->
 
                     <TextView
                         android:id="@+id/detailDate"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:textColor="@color/drink_caramel_dark"
+                        android:textColor="#56372C"
                         android:textSize="12sp"
+                        android:includeFontPadding="false"
+                        android:layout_marginTop="8dp"
                         tools:text="Added: November 23, 2026" />
 
+                    <!-- Keep the team app’s Edit and Delete actions on the details page. -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/detailBottomBar"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:cardBackgroundColor="@android:color/transparent"
+                        app:cardCornerRadius="0dp"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="0dp"
+                        android:layout_marginTop="16dp">
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/buttonEditDrink"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:text="Edit"
+                                android:textAllCaps="false"
+                                android:minHeight="48dp"
+                                android:layout_weight="1"
+                                android:layout_marginEnd="4dp"
+                                android:textColor="@android:color/white"
+                                app:backgroundTint="#A65532"
+                                app:cornerRadius="22dp" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/buttonDeleteDrink"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:text="Delete"
+                                android:textAllCaps="false"
+                                android:minHeight="48dp"
+                                android:layout_weight="1"
+                                android:layout_marginStart="4dp"
+                                android:textColor="#56372C"
+                                app:backgroundTint="#FFFCF3"
+                                app:strokeColor="#A65532"
+                                app:strokeWidth="1dp"
+                                app:cornerRadius="22dp" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
                 </LinearLayout>
-
             </com.google.android.material.card.MaterialCardView>
-
         </LinearLayout>
-
     </ScrollView>
-
-    <!-- Original bottom action bar -->
-
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/detailBottomBar"
-        android:layout_width="0dp"
-        android:layout_height="70dp"
-        app:cardBackgroundColor="@color/drink_tan"
-        app:cardCornerRadius="24dp"
-        app:cardElevation="0dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingStart="18dp"
-            android:paddingEnd="18dp">
-
-            <!-- Their functional Back button -->
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnBack"
-                android:layout_width="0dp"
-                android:layout_height="44dp"
-                android:layout_marginEnd="8dp"
-                android:layout_weight="1"
-                android:minHeight="0dp"
-                android:minWidth="0dp"
-                android:text="Back to Diary"
-                android:textAllCaps="false"
-                android:textColor="@color/drink_brown"
-                android:textSize="14sp"
-                app:backgroundTint="@color/drink_caramel"
-                app:cornerRadius="22dp" />
-
-            <!-- Original Edit visual button -->
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/buttonEditDrink"
-                android:layout_width="0dp"
-                android:layout_height="44dp"
-                android:layout_marginStart="8dp"
-                android:layout_weight="1"
-                android:minHeight="0dp"
-                android:minWidth="0dp"
-                android:text="Edit"
-                android:textAllCaps="false"
-                android:textColor="@color/drink_brown"
-                android:textSize="15sp"
-                app:backgroundTint="@color/drink_caramel"
-                app:cornerRadius="22dp" />
-
-        </LinearLayout>
-
-    </com.google.android.material.card.MaterialCardView>
-
 </androidx.constraintlayout.widget.ConstraintLayout>

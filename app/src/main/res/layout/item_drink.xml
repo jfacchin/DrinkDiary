@@ -1,181 +1,146 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="182dp"
-    android:layout_margin="7dp"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="5dp"
+    android:layout_marginEnd="5dp"
+    android:layout_marginBottom="22dp"
     android:clickable="true"
-    android:clipChildren="false"
-    android:clipToPadding="false"
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground">
 
-    <!-- Original outer tan drink card -->
-
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/drinkOuterCard"
-        android:layout_width="match_parent"
-        android:layout_height="170dp"
-        android:layout_marginTop="12dp"
-        app:cardBackgroundColor="@color/drink_tan"
-        app:cardCornerRadius="26dp"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:cardBackgroundColor="@android:color/transparent"
+        app:cardCornerRadius="0dp"
         app:cardElevation="0dp"
+        app:strokeWidth="0dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintEnd_toEndOf="parent">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:padding="10dp">
+            android:layout_height="wrap_content">
 
-            <!-- Original drink photo -->
-
+            <!-- Use the same slightly tall photo shape as the UITEST diary. -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/drinkImageCard"
-                android:layout_width="58dp"
-                android:layout_height="82dp"
-                android:layout_marginTop="12dp"
-                app:cardBackgroundColor="@color/drink_sage"
-                app:cardCornerRadius="16dp"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:cardBackgroundColor="#D9E1B9"
+                app:cardCornerRadius="18dp"
                 app:cardElevation="0dp"
+                app:strokeWidth="0dp"
+                app:layout_constraintDimensionRatio="H,0.82:1"
+                app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent">
+                app:layout_constraintEnd_toEndOf="parent">
 
-                <ImageView
-                    android:id="@+id/drinkImage"
+                <FrameLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:contentDescription="Drink photo"
-                    android:padding="10dp"
-                    android:scaleType="fitCenter"
-                    android:src="@drawable/ic_launcher_foreground"
-                    app:tint="@color/drink_brown" />
+                    android:layout_height="match_parent">
+
+                    <!-- A faint cup sits behind the photo, so empty entries still look intentional. -->
+                    <ImageView
+                        android:layout_width="66dp"
+                        android:layout_height="66dp"
+                        android:layout_gravity="center"
+                        android:alpha="0.25"
+                        android:importantForAccessibility="no"
+                        android:contentDescription="@null"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_launcher_foreground"
+                        app:tint="#56372C" />
+
+                    <ImageView
+                        android:id="@+id/drinkImage"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:importantForAccessibility="no"
+                        android:contentDescription="@null"
+                        android:scaleType="centerCrop" />
+                </FrameLayout>
 
             </com.google.android.material.card.MaterialCardView>
-
-            <!-- Required adapter ID: drinkName -->
 
             <TextView
                 android:id="@+id/drinkName"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
+                android:layout_marginTop="7dp"
+                android:ellipsize="end"
+                android:gravity="top|center_horizontal"
                 android:maxLines="2"
-                android:textColor="@color/drink_brown"
-                android:textSize="15sp"
-                android:textStyle="bold"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@id/drinkImageCard"
-                app:layout_constraintTop_toTopOf="@id/drinkImageCard"
-                tools:text="Earl Grey Matcha" />
-
-            <!-- Required adapter ID: drinkCafe -->
-
-            <TextView
-                android:id="@+id/drinkCafe"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginTop="3dp"
-                android:maxLines="1"
-                android:textColor="@color/drink_brown"
-                android:textSize="11sp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@id/drinkImageCard"
-                app:layout_constraintTop_toBottomOf="@id/drinkName"
-                tools:text="Tastea Cafe" />
-
-            <!-- Required adapter ID: drinkType -->
-
-            <TextView
-                android:id="@+id/drinkType"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginTop="3dp"
-                android:maxLines="1"
-                android:textColor="@color/drink_caramel_dark"
-                android:textSize="10sp"
-                android:textStyle="italic"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@id/drinkImageCard"
-                app:layout_constraintTop_toBottomOf="@id/drinkCafe"
-                tools:text="Matcha" />
-
-            <!-- Required adapter ID: drinkPrice -->
-
-            <TextView
-                android:id="@+id/drinkPrice"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="3dp"
-                android:textColor="@color/drink_brown"
-                android:textSize="12sp"
-                android:textStyle="bold"
-                app:layout_constraintBottom_toTopOf="@id/drinkRating"
-                app:layout_constraintStart_toStartOf="parent"
-                tools:text="$8.50" />
-
-            <!-- Required adapter ID: drinkRating -->
-
-            <TextView
-                android:id="@+id/drinkRating"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="6dp"
-                android:textColor="@color/drink_brown"
-                android:textSize="14sp"
-                android:textStyle="bold"
+                android:textColor="#56372C"
+                android:textSize="13sp"
+                android:fontFamily="sans-serif-medium"
+                android:includeFontPadding="false"
+                android:textFontWeight="600"
+                app:layout_constraintTop_toBottomOf="@id/drinkImageCard"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                tools:text="★★★★☆" />
+                app:layout_constraintEnd_toEndOf="parent"
+                tools:text="Strawberry Matcha" />
 
-            <!-- Original Would Order Again indicator -->
-
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/wouldOrderAgainCard"
-                android:layout_width="42dp"
-                android:layout_height="42dp"
-                app:cardBackgroundColor="@color/drink_sage"
-                app:cardCornerRadius="21dp"
-                app:cardElevation="0dp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent">
+            <!-- These views keep the existing adapter IDs. The details screen still shows their values. -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:orientation="vertical"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
 
                 <TextView
-                    android:id="@+id/wouldOrderAgainText"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:text="&#10003;"
-                    android:textColor="@color/drink_brown"
-                    android:textSize="23sp"
-                    android:textStyle="bold" />
+                    android:id="@+id/drinkCafe"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
 
-            </com.google.android.material.card.MaterialCardView>
+                <TextView
+                    android:id="@+id/drinkType"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
 
+                <TextView
+                    android:id="@+id/drinkPrice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+
+                <TextView
+                    android:id="@+id/drinkRating"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/wouldOrderAgainCard"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:id="@+id/wouldOrderAgainText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>
-
     </com.google.android.material.card.MaterialCardView>
-
-    <!-- Original ribbon -->
 
     <ImageView
         android:id="@+id/drinkRibbon"
         android:layout_width="88dp"
         android:layout_height="23dp"
-        android:elevation="20dp"
         android:importantForAccessibility="no"
-        android:rotation="-7"
-        android:scaleType="fitXY"
         android:src="@drawable/ribbon"
-        android:translationY="11dp"
-        android:translationZ="20dp"
-        app:layout_constraintBottom_toTopOf="@id/drinkOuterCard"
-        app:layout_constraintEnd_toEndOf="@id/drinkOuterCard"
-        app:layout_constraintStart_toStartOf="@id/drinkOuterCard" />
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
