@@ -7,6 +7,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.drinkdiary.data.Drink
 import com.example.drinkdiary.databinding.ItemDrinkBinding
 import java.util.Locale
+import android.net.Uri
 
 class DrinkAdapter(
     private val onDrinkClick: (Drink) -> Unit
@@ -42,7 +43,11 @@ class DrinkAdapter(
         position: Int
     ) {
         val drink = drinks[position]
-
+       if (drink.photoUri != null){
+          holder.binding.drinkImage.setImageURI(Uri.parse(drink.photoUri))
+       } else {
+            holder.binding.drinkImage.setImageDrawable(null)
+       }
         holder.binding.drinkName.text = drink.name
         holder.binding.drinkCafe.text = drink.cafe
         holder.binding.drinkType.text = drink.type
