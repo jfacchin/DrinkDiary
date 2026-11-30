@@ -20,14 +20,46 @@ import android.widget.Switch
 import android.net.Uri
 import android.widget.ImageView
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.activity.result.PickVisualMediaRequest
 import java.io.File
 import java.io.IOException
 import java.util.UUID
+import android.content.ActivityNotFoundException
+import android.hardware.camera2.CameraManager
+import androidx.core.content.FileProvider
 
 
 
 class AddDrinkActivity : AppCompatActivity() {
+
+    // the photo picked for this drink, kept here so it survives screen rotation
+    private var selectedPhotoUri: Uri? = null
+
+    // file the camera is saving into while the camera app is open
+    private var cameraPhotoFile: File? = null
+
+    // remember the photo and camera file if android rebuilds the screen
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString("selected_photo_uri", selectedPhotoUri?.toString())
+        outState.putString("camera_photo_path", cameraPhotoFile?.path)
+    }
+
+    // true if the device has at least one camera that actually works right now
+    private fun hasWorkingCamera(): Boolean {
+        return try {
+            val cameraManager = getSystemService(CAMERA_SERVICE) as CameraManager
+            cameraManager.cameraIdList.isNotEmpty()
+        } catch (e: Exception) {
+            false
+        }
+    }
+
+    // folder inside the app where every drink photo is saved
+    private fun photoFolder(): File {
+        val folder = File(filesDir, "drinkPhotos")
+        if (!folder.exists()) folder.mkdirs()
+        return folder
+    }
 
     private fun copyPhototoStorage(sourceUri: Uri): Uri? {
         return try {
@@ -45,6 +77,11 @@ class AddDrinkActivity : AppCompatActivity() {
                 dst.outputStream().use { output ->
                     source.copyTo(output)
                 }
+            }
+            // make it smaller and upright, give up if it isn't really an image
+            if (!PhotoUtils.shrinkAndRotate(dst)) {
+                dst.delete()
+                return null
             }
             Uri.fromFile(dst)
 
@@ -77,9 +114,9 @@ class AddDrinkActivity : AppCompatActivity() {
         )
         drink_typeSpinner.adapter = drinkTypeAdapter
 
-        var selectedPhotoUri: Uri? = null
         val drinkPhoto = findViewById<ImageView>(R.id.imageDrinkPhoto)
         val uploadPhotoBtn = findViewById<Button>(R.id.uploadButton)
+        val takePhotoBtn = findViewById<Button>(R.id.takePhotoButton)
         val drink_NameInput = findViewById<EditText>(R.id.editTextDrinkName)
         val cafe_Name = findViewById<EditText>(R.id.editTextCafe)
         val price_Input = findViewById<EditText>(R.id.editTextPrice)
@@ -100,8 +137,54 @@ class AddDrinkActivity : AppCompatActivity() {
             allergen_Group.addView(chip)
         }
 
+        // shows a photo in the preview box and remembers it for saving
+        fun showPhoto(photoUri: Uri) {
+            selectedPhotoUri = photoUri
+            // fill the whole box instead of the small icon size
+            drinkPhoto.setPadding(0, 0, 0, 0)
+            drinkPhoto.scaleType = ImageView.ScaleType.CENTER_CROP
+            drinkPhoto.setImageURI(photoUri)
+            uploadPhotoBtn.text = "Change Photo?"
+        }
+
+        // put the photo back after the screen rotates
+        savedInstanceState?.getString("selected_photo_uri")?.let { showPhoto(Uri.parse(it)) }
+        cameraPhotoFile = savedInstanceState?.getString("camera_photo_path")?.let { File(it) }
+
+        // opens the camera, it saves the new photo straight into our app's folder
+        val takePhoto = registerForActivityResult(ActivityResultContracts.TakePicture()) { saved ->
+            val file = cameraPhotoFile
+            cameraPhotoFile = null
+            if (saved && file != null && file.length() > 0 && PhotoUtils.shrinkAndRotate(file)) {
+                showPhoto(Uri.fromFile(file))
+            } else {
+                // user backed out of the camera, clean up the empty file
+                file?.delete()
+            }
+        }
+
+        takePhotoBtn.setOnClickListener {
+            // stop here if the device has no working camera, opening the camera app would crash and lose the form
+            if (!hasWorkingCamera()) {
+                Toast.makeText(this, "No camera on this device, try Upload instead", Toast.LENGTH_LONG).show()
+                return@setOnClickListener
+            }
+            // new file for this photo, then hand the camera a safe link to it
+            val file = File(photoFolder(), "drink_${UUID.randomUUID()}.jpg")
+            cameraPhotoFile = file
+            val cameraUri = FileProvider.getUriForFile(this, "$packageName.fileprovider", file)
+            try {
+                takePhoto.launch(cameraUri)
+            } catch (e: ActivityNotFoundException) {
+                // no camera app on this device
+                cameraPhotoFile = null
+                Toast.makeText(this, "No camera found on this device", Toast.LENGTH_SHORT).show()
+            }
+        }
+
         //creating activity result launcher for the uploaded photos
-        val choosePhoto = registerForActivityResult(ActivityResultContracts.PickVisualMedia()
+        // opens the phone's file browser so you can pick from any folder (downloads, screenshots, drive)
+        val choosePhoto = registerForActivityResult(ActivityResultContracts.OpenDocument()
         ) { uri ->
             if (uri != null) {
 
@@ -109,20 +192,17 @@ class AddDrinkActivity : AppCompatActivity() {
 
                 if (lclUri != null) {
                     // save our own copy, the picker link stops working after the app closes
-                    selectedPhotoUri = lclUri
-                    drinkPhoto.setImageURI(lclUri)
-                    uploadPhotoBtn.text = "Change Photo?"
+                    showPhoto(lclUri)
+                } else {
+                    // let the user know instead of failing silently
+                    Toast.makeText(this, "Couldn't load that photo, try another one", Toast.LENGTH_SHORT).show()
                 }
             }
         }
 //on click listener for the upload photo button, this is not where the image is displayed, just the picker
         uploadPhotoBtn.setOnClickListener {
-            choosePhoto.launch(
-                PickVisualMediaRequest(
-                    ActivityResultContracts.PickVisualMedia.ImageOnly
-                )
-            )
-
+            // only show image files
+            choosePhoto.launch(arrayOf("image/*"))
         }
 
 
@@ -133,9 +213,7 @@ class AddDrinkActivity : AppCompatActivity() {
             val savedUri = intent.getStringExtra("photo_uri")
             if (savedUri != null)
             {
-                selectedPhotoUri = Uri.parse(savedUri)
-                drinkPhoto.setImageURI(selectedPhotoUri)
-                uploadPhotoBtn.text = "Change Photo?"
+                showPhoto(Uri.parse(savedUri))
             }
 
 
