@@ -48,8 +48,9 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:orientation="vertical">
+
                     <FrameLayout
-                        android:layout_width="130dp"
+                        android:layout_width="match_parent"
                         android:layout_height="145dp"
                         android:layout_marginEnd="8dp"
                         android:clipChildren="false"
@@ -71,12 +72,21 @@
                                 android:padding="24dp"
                                 android:scaleType="fitCenter"
                                 android:src="@drawable/ic_launcher_foreground"
-                                app:tint="@color/drink_brown" />
+                                 />
 
                         </com.google.android.material.card.MaterialCardView>
 
                     </FrameLayout>
+
+                    <Button
+                        android:id="@+id/uploadButton"
+                        android:layout_width="149dp"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="bottom|center_horizontal"
+                        android:text="Upload" />
                 </LinearLayout>
+
+
             </FrameLayout>
 
             <com.google.android.material.textfield.TextInputLayout

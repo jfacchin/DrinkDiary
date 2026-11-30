@@ -40,7 +40,9 @@ class DrinkDetailFragment : Fragment(R.layout.fragment_drink_detail) {
                 wouldOrderAgain = data.getBooleanExtra("switchSelection", false),
                 notes = data.getStringExtra("notes_Input").orEmpty(),
                 allergens = data.getStringArrayListExtra("allergen_Group")
-                    ?: emptyList()
+                    ?: emptyList(),
+                // keep the old photo if the user didn't pick a new one
+                photoUri = data.getStringExtra("photo_uri") ?: originalDrink.photoUri
             )
 
             viewModel.updateDrink(updatedDrink)
@@ -105,6 +107,8 @@ class DrinkDetailFragment : Fragment(R.layout.fragment_drink_detail) {
                 intent.putExtra("drink_rating", drink.rating)
                 intent.putExtra("switchSelection", drink.wouldOrderAgain)
                 intent.putExtra("notes_Input", drink.notes)
+                // so the edit form can show the saved photo
+                intent.putExtra("photo_uri", drink.photoUri)
 
                 intent.putStringArrayListExtra(
                     "allergen_Group",

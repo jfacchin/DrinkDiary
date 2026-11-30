@@ -17,9 +17,45 @@ import com.example.drinkdiary.data.Drink
 import android.widget.ArrayAdapter
 import android.content.Intent
 import android.widget.Switch
+import android.net.Uri
+import android.widget.ImageView
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.result.PickVisualMediaRequest
+import java.io.File
+import java.io.IOException
+import java.util.UUID
+
 
 
 class AddDrinkActivity : AppCompatActivity() {
+
+    private fun copyPhototoStorage(sourceUri: Uri): Uri? {
+        return try {
+            //folder for saved drinks
+            val photoDirectory = File(filesDir, "drinkPhotos")
+            if (!photoDirectory.exists()){
+                photoDirectory.mkdirs()
+            }
+            //filename for the picture
+            val dst = File(photoDirectory, "drink_${UUID.randomUUID()}"
+            )
+            val input = contentResolver.openInputStream(sourceUri)
+                ?: return null
+            input.use {source ->
+                dst.outputStream().use { output ->
+                    source.copyTo(output)
+                }
+            }
+            Uri.fromFile(dst)
+
+        } catch (e: IOException){
+            e.printStackTrace()
+            null
+        } catch (e: SecurityException){
+            e.printStackTrace()
+            null
+        }
+    }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -41,6 +77,9 @@ class AddDrinkActivity : AppCompatActivity() {
         )
         drink_typeSpinner.adapter = drinkTypeAdapter
 
+        var selectedPhotoUri: Uri? = null
+        val drinkPhoto = findViewById<ImageView>(R.id.imageDrinkPhoto)
+        val uploadPhotoBtn = findViewById<Button>(R.id.uploadButton)
         val drink_NameInput = findViewById<EditText>(R.id.editTextDrinkName)
         val cafe_Name = findViewById<EditText>(R.id.editTextCafe)
         val price_Input = findViewById<EditText>(R.id.editTextPrice)
@@ -61,8 +100,45 @@ class AddDrinkActivity : AppCompatActivity() {
             allergen_Group.addView(chip)
         }
 
+        //creating activity result launcher for the uploaded photos
+        val choosePhoto = registerForActivityResult(ActivityResultContracts.PickVisualMedia()
+        ) { uri ->
+            if (uri != null) {
+
+                val lclUri = copyPhototoStorage(uri)
+
+                if (lclUri != null) {
+                    // save our own copy, the picker link stops working after the app closes
+                    selectedPhotoUri = lclUri
+                    drinkPhoto.setImageURI(lclUri)
+                    uploadPhotoBtn.text = "Change Photo?"
+                }
+            }
+        }
+//on click listener for the upload photo button, this is not where the image is displayed, just the picker
+        uploadPhotoBtn.setOnClickListener {
+            choosePhoto.launch(
+                PickVisualMediaRequest(
+                    ActivityResultContracts.PickVisualMedia.ImageOnly
+                )
+            )
+
+        }
+
+
+
+
         // Populate existing drink information when editing
         if (editMode && savedInstanceState == null) {
+            val savedUri = intent.getStringExtra("photo_uri")
+            if (savedUri != null)
+            {
+                selectedPhotoUri = Uri.parse(savedUri)
+                drinkPhoto.setImageURI(selectedPhotoUri)
+                uploadPhotoBtn.text = "Change Photo?"
+            }
+
+
             drink_NameInput.setText(intent.getStringExtra("drink_NameInput"))
             cafe_Name.setText(intent.getStringExtra("cafe_name"))
             price_Input.setText(
@@ -135,7 +211,7 @@ class AddDrinkActivity : AppCompatActivity() {
                findViewById<Chip>(id).text.toString()
            }
             val woa = switchSelection.isChecked
-            if (rating !in 1..5 || rating == null){
+            if (rating == null || rating !in 1..5){
                 drink_rating.error = "Please enter a value 1-5!"
                 return@setOnClickListener
             }
@@ -146,6 +222,7 @@ class AddDrinkActivity : AppCompatActivity() {
 
             val selectionsIntent = Intent()
             selectionsIntent.putExtra("drink_NameInput",drinkName)
+            selectionsIntent.putExtra("photo_uri", selectedPhotoUri?.toString())
             selectionsIntent.putExtra("cafe_name", cafeName)
             selectionsIntent.putExtra("price_Input", price)
             selectionsIntent.putExtra("drink_typeSpinner",drinkSelection)
