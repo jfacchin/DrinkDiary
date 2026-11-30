@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- folders the camera app is allowed to save photos into -->
+<paths>
+    <files-path
+        name="drink_photos"
+        path="drinkPhotos/" />
+</paths>
