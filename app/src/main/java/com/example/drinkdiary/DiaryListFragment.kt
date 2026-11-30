@@ -1,11 +1,13 @@
 package com.example.drinkdiary
 
+import android.content.res.Configuration
 import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.recyclerview.widget.GridLayoutManager
 import com.example.drinkdiary.databinding.FragmentDiaryListBinding
+import kotlin.math.roundToInt
 
 class DiaryListFragment : Fragment(R.layout.fragment_diary_list) {
 
@@ -31,11 +33,27 @@ class DiaryListFragment : Fragment(R.layout.fragment_diary_list) {
                 .commit()
         }
 
-        // Set up the RecyclerView
-        binding.drinkRecyclerView.layoutManager =
-            GridLayoutManager(requireContext(), 2)
+        val grid = binding.drinkRecyclerView
+        val layoutManager = GridLayoutManager(requireContext(), 3)
+        grid.layoutManager = layoutManager
+        grid.adapter = adapter
 
-        binding.drinkRecyclerView.adapter = adapter
+        // Fit the cards to the space inside the list, including in split screen.
+        // Portrait keeps the three-column design unless the screen is too narrow.
+        val minimumTileWidth = (96 * resources.displayMetrics.density).roundToInt()
+        val maxColumns = if (
+            resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+        ) 6 else 3
+
+        grid.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+            val usableWidth = grid.width - grid.paddingLeft - grid.paddingRight
+            if (usableWidth > 0) {
+                val columns = (usableWidth / minimumTileWidth).coerceIn(1, maxColumns)
+                if (layoutManager.spanCount != columns) {
+                    layoutManager.spanCount = columns
+                }
+            }
+        }
 
         // Observe saved drinks from the database
         viewModel.allDrinks.observe(viewLifecycleOwner) { drinks ->
