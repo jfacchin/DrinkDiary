@@ -108,8 +108,9 @@ class AddDrinkActivity : AppCompatActivity() {
                 val lclUri = copyPhototoStorage(uri)
 
                 if (lclUri != null) {
-                    selectedPhotoUri = uri
-                    drinkPhoto.setImageURI(uri)
+                    // save our own copy, the picker link stops working after the app closes
+                    selectedPhotoUri = lclUri
+                    drinkPhoto.setImageURI(lclUri)
                     uploadPhotoBtn.text = "Change Photo?"
                 }
             }
@@ -134,6 +135,7 @@ class AddDrinkActivity : AppCompatActivity() {
             {
                 selectedPhotoUri = Uri.parse(savedUri)
                 drinkPhoto.setImageURI(selectedPhotoUri)
+                uploadPhotoBtn.text = "Change Photo?"
             }
 
 
