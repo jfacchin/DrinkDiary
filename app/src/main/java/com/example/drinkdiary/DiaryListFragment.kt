@@ -32,29 +32,14 @@ class DiaryListFragment : Fragment(R.layout.fragment_diary_list) {
                 .addToBackStack(null)
                 .commit()
         }
-
         val grid = binding.drinkRecyclerView
-        val layoutManager = GridLayoutManager(requireContext(), 3)
-        grid.layoutManager = layoutManager
+        val config = resources.configuration
+        val maxColumns = if (config.orientation == Configuration.ORIENTATION_LANDSCAPE) 6 else 3
+        val usableWidthDp = config.screenWidthDp - 30 // The grid has 15dp of padding on each side.
+        val columns = (usableWidthDp / 96).coerceIn(1, maxColumns)
+
+        grid.layoutManager = GridLayoutManager(requireContext(), columns)
         grid.adapter = adapter
-
-        // Fit the cards to the space inside the list, including in split screen.
-        // Portrait keeps the three-column design unless the screen is too narrow.
-        val minimumTileWidth = (96 * resources.displayMetrics.density).roundToInt()
-        val maxColumns = if (
-            resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
-        ) 6 else 3
-
-        grid.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
-            val usableWidth = grid.width - grid.paddingLeft - grid.paddingRight
-            if (usableWidth > 0) {
-                val columns = (usableWidth / minimumTileWidth).coerceIn(1, maxColumns)
-                if (layoutManager.spanCount != columns) {
-                    layoutManager.spanCount = columns
-                }
-            }
-        }
-
         // Observe saved drinks from the database
         viewModel.allDrinks.observe(viewLifecycleOwner) { drinks ->
 
