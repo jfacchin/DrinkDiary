@@ -145,13 +145,6 @@ class DrinkDetailFragment : Fragment(R.layout.fragment_drink_detail) {
             binding.detailNotes.text =
                 "Notes: ${drink.notes.ifBlank { "No notes added" }}"
 
-            // Display GPS location if available
-            binding.detailLocation.text =
-                if (drink.latitude != null && drink.longitude != null) {
-                    "Location: ${drink.latitude}, ${drink.longitude}"
-                } else {
-                    "Location: Not added"
-                }
 
             // Display the saved photo if available
             if (!drink.photoUri.isNullOrBlank()) {

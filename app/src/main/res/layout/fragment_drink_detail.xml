@@ -228,15 +228,6 @@
                             tools:text="Notes: Creamy and lightly sweet." />
                     </com.google.android.material.card.MaterialCardView>
 
-                    <TextView
-                        android:id="@+id/detailLocation"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:textColor="#56372C"
-                        android:textSize="13sp"
-                        android:includeFontPadding="false"
-                        android:layout_marginTop="16dp"
-                        tools:text="Location: Not added" />
 
                     <TextView
                         android:id="@+id/detailDate"
