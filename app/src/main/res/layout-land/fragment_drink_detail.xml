@@ -26,7 +26,7 @@
                 android:id="@+id/btnBack"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="←  My Drinks"
+                android:text="@string/back_to_list"
                 android:textAllCaps="false"
                 android:minHeight="48dp"
                 android:paddingHorizontal="0dp"
@@ -42,7 +42,7 @@
                 android:textColor="#56372C"
                 android:textSize="30sp"
                 android:includeFontPadding="false"
-                android:text="Drink Details"
+                android:text="@string/drink_details"
                 android:visibility="gone" />
             <LinearLayout
                 android:layout_width="match_parent"
@@ -79,7 +79,7 @@
                                 android:id="@+id/detailPhoto"
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
-                                android:contentDescription="Drink photo"
+                                android:contentDescription="@string/drink_photo_desc"
                                 android:scaleType="centerCrop"
                                 android:visibility="gone" />
                         </FrameLayout>
@@ -99,9 +99,11 @@
                             android:orientation="horizontal">
                             <com.google.android.material.button.MaterialButton
                                 android:id="@+id/buttonEditDrink"
+                                android:paddingHorizontal="2dp"
+                                android:maxLines="1"
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
-                                android:text="Edit"
+                                android:text="@string/edit"
                                 android:textAllCaps="false"
                                 android:minHeight="48dp"
                                 android:layout_weight="1"
@@ -109,11 +111,30 @@
                                 android:textColor="@android:color/white"
                                 app:backgroundTint="#A65532"
                                 app:cornerRadius="22dp" />
+                            <!-- share sends this drink to other apps. small side padding on these
+                                 three buttons so the words fit in the narrow column -->
                             <com.google.android.material.button.MaterialButton
-                                android:id="@+id/buttonDeleteDrink"
+                                android:id="@+id/buttonShareDrink"
+                                android:paddingHorizontal="2dp"
+                                android:maxLines="1"
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
-                                android:text="Delete"
+                                android:text="@string/share"
+                                android:textAllCaps="false"
+                                android:minHeight="48dp"
+                                android:layout_weight="1"
+                                android:layout_marginHorizontal="4dp"
+                                android:textColor="#56372C"
+                                app:backgroundTint="#D9E1B9"
+                                app:cornerRadius="22dp" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/buttonDeleteDrink"
+                                android:paddingHorizontal="2dp"
+                                android:maxLines="1"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:text="@string/delete"
                                 android:textAllCaps="false"
                                 android:minHeight="48dp"
                                 android:layout_weight="1"
@@ -217,7 +238,7 @@
                             android:textColor="#56372C"
                             android:textSize="17sp"
                             android:includeFontPadding="false"
-                            android:text="Allergens"
+                            android:text="@string/allergens"
                             android:layout_marginTop="8dp"
                             android:layout_marginBottom="4dp"
                             android:textStyle="bold" />
@@ -262,7 +283,7 @@
                         android:textColor="#56372C"
                         android:textSize="17sp"
                         android:includeFontPadding="false"
-                        android:text="Notes"
+                        android:text="@string/notes"
                         android:layout_marginTop="3dp"
                         android:layout_marginBottom="6dp"
                         android:textStyle="bold" />

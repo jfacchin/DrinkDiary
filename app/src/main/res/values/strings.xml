@@ -1,8 +1,48 @@
 <resources>
     <string name="app_name">Drink Diary</string>
-    <string name="welcome">Drink Diary</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
 
+    <!-- shared -->
+    <string name="my_drinks">My Drinks</string>
+    <string name="notes">Notes</string>
+    <string name="cancel">Cancel</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
 
+    <!-- main screen bottom bar -->
+    <string name="add_drink_button">+ Add Drink</string>
+    <string name="details_button">Details</string>
+    <string name="no_drinks_yet">Add a drink first to see its details</string>
+    <string name="saved_drink">Saved %1$s!</string>
+
+    <!-- my drinks list -->
+    <string name="empty_diary">No drinks saved yet. Add your first drink!</string>
+
+    <!-- add / edit drink form -->
+    <string name="add_drink_title">Add a Drink</string>
+    <string name="choose_photo_desc">Choose drink photo</string>
+    <string name="take_photo">Take Photo</string>
+    <string name="upload">Upload</string>
+    <string name="hint_drink_name">Drink name</string>
+    <string name="hint_cafe_name">Cafe name</string>
+    <string name="drink_type">Drink Type</string>
+    <string name="hint_price">Price</string>
+    <string name="hint_rating">Rating from 1-5</string>
+    <string name="select_allergens">Select Allergens</string>
+    <string name="order_again_switch">I would order this drink again</string>
+    <string name="save_drink">Save Drink</string>
+
+    <!-- drink details -->
+    <string name="back_to_list">←  My Drinks</string>
+    <string name="drink_details">Drink Details</string>
+    <string name="drink_photo_desc">Drink photo</string>
+    <string name="allergens">Allergens</string>
+    <string name="edit">Edit</string>
+    <string name="share">Share</string>
+    <string name="delete">Delete</string>
+
+    <!-- share message -->
+    <string name="share_chooser_title">Share this drink</string>
+    <string name="share_message">%1$s from %2$s\n%3$s · $%4$.2f · %5$s\nWould order again: %6$s\nAllergens: %7$s\nNotes: %8$s\n\nSaved in Drink Diary</string>
+    <string name="share_no_allergens">None</string>
+    <string name="share_no_notes">None</string>
 </resources>
