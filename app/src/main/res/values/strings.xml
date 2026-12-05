@@ -11,6 +11,8 @@
     <!-- main screen bottom bar -->
     <string name="add_drink_button">+ Add Drink</string>
     <string name="details_button">Details</string>
+    <string name="no_drinks_yet">Add a drink first to see its details</string>
+    <string name="saved_drink">Saved %1$s!</string>
 
     <!-- my drinks list -->
     <string name="empty_diary">No drinks saved yet. Add your first drink!</string>

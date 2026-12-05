@@ -21,6 +21,9 @@ class MainActivity : AppCompatActivity() {
     // shared with the list and detail fragments
     private val viewModel: DrinkViewModel by viewModels()
 
+    // id of the newest saved drink, null when the diary is empty
+    private var newestDrinkId: Long? = null
+
     // opens the add drink form and gets the new drink back when the user taps save
     private val addDrinkLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -43,7 +46,7 @@ class MainActivity : AppCompatActivity() {
 
             // save it to the database, then show it to the user
             viewModel.addDrink(drink) { newId ->
-                Snackbar.make(binding.root, "Saved ${drink.name}!", Snackbar.LENGTH_SHORT).show()
+                Snackbar.make(binding.root, getString(R.string.saved_drink, drink.name), Snackbar.LENGTH_SHORT).show()
                 // skip opening details if the app went to the background mid-save, it's still in the list
                 if (!supportFragmentManager.isStateSaved) showDrinkDetails(newId)
             }
@@ -76,8 +79,23 @@ class MainActivity : AppCompatActivity() {
             showFragment(DiaryListFragment())
         }
 
+        // the list is newest first, so keep track of the top drink for the details button
+        viewModel.allDrinks.observe(this) { drinks ->
+            newestDrinkId = drinks.firstOrNull()?.id
+        }
+
+        // details opens the newest drink instead of an empty page
         binding.btnDrinkDetail.setOnClickListener {
-            showFragment(DrinkDetailFragment())
+            // already on a details screen, nothing to do
+            if (supportFragmentManager.findFragmentById(R.id.fragmentContainer) is DrinkDetailFragment) {
+                return@setOnClickListener
+            }
+            val id = newestDrinkId
+            if (id == null) {
+                Snackbar.make(binding.root, R.string.no_drinks_yet, Snackbar.LENGTH_SHORT).show()
+            } else {
+                showDrinkDetails(id)
+            }
         }
     }
 
@@ -87,7 +105,7 @@ class MainActivity : AppCompatActivity() {
             .commit()
     }
 
-    // opens the detail screen for the drink that was just saved, back returns to the list
+    // opens the detail screen for one drink, back returns to the list
     private fun showDrinkDetails(drinkId: Long) {
         val detailFragment = DrinkDetailFragment()
         // same "drinkId" key the list uses when you tap a card
