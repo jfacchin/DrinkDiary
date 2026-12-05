@@ -1,6 +1,7 @@
 package com.example.drinkdiary
 
 import android.content.Intent
+import com.example.drinkdiary.data.Drink
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import android.net.Uri
@@ -118,6 +119,9 @@ class DrinkDetailFragment : Fragment(R.layout.fragment_drink_detail) {
                 editDrinkLauncher.launch(intent)
             }
 
+            // share opens the phone's share menu with this drink's info
+            binding.buttonShareDrink.setOnClickListener { shareDrink(drink) }
+
             binding.detailName.text = drink.name
             binding.detailCafe.text = "Cafe: ${drink.cafe}"
             binding.detailType.text = "Type: ${drink.type}"
@@ -162,5 +166,30 @@ class DrinkDetailFragment : Fragment(R.layout.fragment_drink_detail) {
             binding.detailDate.text =
                 "Added: ${dateFormat.format(Date(drink.createdAt))}"
         }
+    }
+
+    // builds a short message about the drink and hands it to the share menu
+    private fun shareDrink(drink: Drink) {
+        val rating = drink.rating.coerceIn(0, 5)
+        val message = getString(
+            R.string.share_message,
+            drink.name,
+            drink.cafe,
+            drink.type,
+            drink.price,
+            "★".repeat(rating) + "☆".repeat(5 - rating),
+            getString(if (drink.wouldOrderAgain) R.string.yes else R.string.no),
+            drink.allergens.joinToString(", ").ifBlank { getString(R.string.share_no_allergens) },
+            drink.notes.ifBlank { getString(R.string.share_no_notes) }
+        )
+
+        // ACTION_SEND is android's built-in "share this" action, here with plain text
+        val intent = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_TEXT, message)
+        }
+
+        // the chooser lets the user pick any app that can receive text
+        startActivity(Intent.createChooser(intent, getString(R.string.share_chooser_title)))
     }
 }
