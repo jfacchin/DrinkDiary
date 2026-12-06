@@ -19,9 +19,6 @@ data class Drink(
     val notes: String = "",
     // where the camera photo is saved, null if there's no photo
     val photoUri: String? = null,
-    // cafe location from gps, null if not added
-    val latitude: Double? = null,
-    val longitude: Double? = null,
     // picked from ALLERGENS below
     val allergens: List<String> = emptyList(),
     // when it was added, used to show the newest drinks first

@@ -26,7 +26,7 @@
                 android:id="@+id/btnBack"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="&#8592;  My Drinks"
+                android:text="@string/back_to_list"
                 android:textAllCaps="false"
                 android:minHeight="48dp"
                 android:paddingHorizontal="0dp"
@@ -43,7 +43,7 @@
                 android:textColor="#56372C"
                 android:textSize="30sp"
                 android:includeFontPadding="false"
-                android:text="Drink Details"
+                android:text="@string/drink_details"
                 android:visibility="gone" />
 
             <!-- Keep the saved photo and placeholder in the same frame. -->
@@ -72,7 +72,7 @@
                         android:id="@+id/detailPhoto"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:contentDescription="Drink photo"
+                        android:contentDescription="@string/drink_photo_desc"
                         android:scaleType="centerCrop"
                         android:visibility="gone" />
                 </FrameLayout>
@@ -173,7 +173,7 @@
                         android:textColor="#56372C"
                         android:textSize="22sp"
                         android:includeFontPadding="false"
-                        android:text="Allergens"
+                        android:text="@string/allergens"
                         android:layout_marginTop="20dp"
                         android:layout_marginBottom="9dp"
                         android:textStyle="bold" />
@@ -203,7 +203,7 @@
                         android:textColor="#56372C"
                         android:textSize="22sp"
                         android:includeFontPadding="false"
-                        android:text="Notes"
+                        android:text="@string/notes"
                         android:layout_marginTop="20dp"
                         android:layout_marginBottom="9dp"
                         android:textStyle="bold" />
@@ -257,7 +257,7 @@
                                 android:id="@+id/buttonEditDrink"
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
-                                android:text="Edit"
+                                android:text="@string/edit"
                                 android:textAllCaps="false"
                                 android:minHeight="48dp"
                                 android:layout_weight="1"
@@ -266,11 +266,25 @@
                                 app:backgroundTint="#A65532"
                                 app:cornerRadius="22dp" />
 
+                            <!-- share sends this drink to other apps -->
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/buttonShareDrink"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:text="@string/share"
+                                android:textAllCaps="false"
+                                android:minHeight="48dp"
+                                android:layout_weight="1"
+                                android:layout_marginHorizontal="4dp"
+                                android:textColor="#56372C"
+                                app:backgroundTint="#D9E1B9"
+                                app:cornerRadius="22dp" />
+
                             <com.google.android.material.button.MaterialButton
                                 android:id="@+id/buttonDeleteDrink"
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
-                                android:text="Delete"
+                                android:text="@string/delete"
                                 android:textAllCaps="false"
                                 android:minHeight="48dp"
                                 android:layout_weight="1"
