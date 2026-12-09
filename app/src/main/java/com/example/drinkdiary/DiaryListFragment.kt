@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.GridLayoutManager
 import com.example.drinkdiary.databinding.FragmentDiaryListBinding
 import kotlin.math.roundToInt
 
+// the my drinks screen, a grid of every saved drink
 class DiaryListFragment : Fragment(R.layout.fragment_diary_list) {
 
     private val viewModel: DrinkViewModel by activityViewModels()
@@ -18,7 +19,7 @@ class DiaryListFragment : Fragment(R.layout.fragment_diary_list) {
 
         val binding = FragmentDiaryListBinding.bind(view)
 
-        // Open the details screen when a drink is selected
+        // tapping a card opens its details, the drink id is passed in a bundle (fragment to fragment)
         val adapter = DrinkAdapter { drink ->
 
             val detailFragment = DrinkDetailFragment()
@@ -32,22 +33,22 @@ class DiaryListFragment : Fragment(R.layout.fragment_diary_list) {
                 .addToBackStack(null)
                 .commit()
         }
+        // fit as many 96dp wide cards as the screen allows, more columns when the phone is sideways
         val grid = binding.drinkRecyclerView
         val config = resources.configuration
         val maxColumns = if (config.orientation == Configuration.ORIENTATION_LANDSCAPE) 6 else 3
-        val usableWidthDp = config.screenWidthDp - 30 // The grid has 15dp of padding on each side.
+        val usableWidthDp = config.screenWidthDp - 30 // the grid has 15dp of padding on each side
         val columns = (usableWidthDp / 96).coerceIn(1, maxColumns)
 
         grid.layoutManager = GridLayoutManager(requireContext(), columns)
         grid.adapter = adapter
-        // Observe saved drinks from the database
+        // refreshes the grid whenever drinks are added, edited or deleted
         viewModel.allDrinks.observe(viewLifecycleOwner) { drinks ->
-
             adapter.updateDrinks(drinks)
 
+            // show the "no drinks saved yet" message when the diary is empty
             binding.emptyMessage.visibility =
                 if (drinks.isEmpty()) View.VISIBLE else View.GONE
-
         }
     }
 }

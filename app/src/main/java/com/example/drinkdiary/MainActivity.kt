@@ -8,12 +8,14 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
 import com.example.drinkdiary.data.Drink
 import com.example.drinkdiary.databinding.ActivityMainBinding
 import com.google.android.material.snackbar.Snackbar
 import android.content.Intent
 
 
+// the main screen: holds the list and details fragments and the bottom bar
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
@@ -58,11 +60,13 @@ class MainActivity : AppCompatActivity() {
 
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        // + add drink opens the form and waits for the result above
         binding.addDrinkButton.setOnClickListener {
             val intent = Intent(this, AddDrinkActivity::class.java)
             addDrinkLauncher.launch(intent)
         }
 
+        // keep the app out from under the status bar and navigation bar
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
             val bars = insets.getInsets(
                 WindowInsetsCompat.Type.systemBars()
@@ -71,12 +75,18 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
+        // start on the list, but not after a rotation since android puts the old screen back
         if (savedInstanceState == null) {
             showFragment(DiaryListFragment())
         }
 
+        // my drinks goes back to the list. clearing the back stack stops a second list from piling on top
         binding.btnDiaryList.setOnClickListener {
-            showFragment(DiaryListFragment())
+            if (supportFragmentManager.backStackEntryCount > 0) {
+                supportFragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
+            } else if (supportFragmentManager.findFragmentById(R.id.fragmentContainer) !is DiaryListFragment) {
+                showFragment(DiaryListFragment())
+            }
         }
 
         // the list is newest first, so keep track of the top drink for the details button
@@ -99,6 +109,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    // swaps the screen above the bottom bar
     private fun showFragment(fragment: Fragment) {
         supportFragmentManager.beginTransaction()
             .replace(R.id.fragmentContainer, fragment)

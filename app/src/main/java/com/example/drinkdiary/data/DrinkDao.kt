@@ -23,9 +23,11 @@ interface DrinkDao {
     @Insert
     suspend fun insert(drink: Drink): Long
 
+    // overwrites the drink with the same id
     @Update
     suspend fun update(drink: Drink)
 
+    // removes the drink with the same id
     @Delete
     suspend fun delete(drink: Drink)
 }

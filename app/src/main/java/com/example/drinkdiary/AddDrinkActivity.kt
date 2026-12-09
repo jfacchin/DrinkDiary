@@ -22,13 +22,13 @@ import android.widget.ImageView
 import androidx.activity.result.contract.ActivityResultContracts
 import java.io.File
 import java.io.IOException
+import java.util.Locale
 import java.util.UUID
 import android.content.ActivityNotFoundException
 import android.hardware.camera2.CameraManager
 import androidx.core.content.FileProvider
 
-
-
+// the form for adding a new drink or editing a saved one
 class AddDrinkActivity : AppCompatActivity() {
 
     // the photo picked for this drink, kept here so it survives screen rotation
@@ -61,16 +61,11 @@ class AddDrinkActivity : AppCompatActivity() {
         return folder
     }
 
+    // copies a picked photo into our own folder and returns the copy, or null if it failed
     private fun copyPhototoStorage(sourceUri: Uri): Uri? {
         return try {
-            //folder for saved drinks
-            val photoDirectory = File(filesDir, "drinkPhotos")
-            if (!photoDirectory.exists()){
-                photoDirectory.mkdirs()
-            }
-            //filename for the picture
-            val dst = File(photoDirectory, "drink_${UUID.randomUUID()}"
-            )
+            // random filename so photos never overwrite each other
+            val dst = File(photoFolder(), "drink_${UUID.randomUUID()}")
             val input = contentResolver.openInputStream(sourceUri)
                 ?: return null
             input.use {source ->
@@ -84,7 +79,6 @@ class AddDrinkActivity : AppCompatActivity() {
                 return null
             }
             Uri.fromFile(dst)
-
         } catch (e: IOException){
             e.printStackTrace()
             null
@@ -93,17 +87,19 @@ class AddDrinkActivity : AppCompatActivity() {
             null
         }
     }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_add_drink)
+        // keep the form out from under the status bar and navigation bar
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
         val drink_typeSpinner = findViewById<Spinner>(R.id.drink_type)
-        //populating the spinner selections via TYPE from data layer
+        // populating the spinner selections via TYPES from the data layer
         val drinkTypeAdapter = ArrayAdapter(
             this,
             android.R.layout.simple_spinner_item,
@@ -126,9 +122,10 @@ class AddDrinkActivity : AppCompatActivity() {
         val allergen_Group = findViewById<ChipGroup>(R.id.allergenGroup)
         val drink_rating = findViewById<EditText>(R.id.editTextRating)
         val switchSelection = findViewById<Switch>(R.id.woaSwitch)
+        // true when the form was opened from the edit button on the details screen
         val editMode = intent.getBooleanExtra("editMode", false)
 
-//populating chips from ALLERGENS via data layer
+        // populating chips from ALLERGENS via the data layer
         Drink.ALLERGENS.forEach { allergen ->
             val chip = Chip(this)
             chip.text = allergen
@@ -182,14 +179,12 @@ class AddDrinkActivity : AppCompatActivity() {
             }
         }
 
-        //creating activity result launcher for the uploaded photos
         // opens the phone's file browser so you can pick from any folder (downloads, screenshots, drive)
         val choosePhoto = registerForActivityResult(ActivityResultContracts.OpenDocument()
         ) { uri ->
             if (uri != null) {
 
                 val lclUri = copyPhototoStorage(uri)
-
                 if (lclUri != null) {
                     // save our own copy, the picker link stops working after the app closes
                     showPhoto(lclUri)
@@ -199,28 +194,25 @@ class AddDrinkActivity : AppCompatActivity() {
                 }
             }
         }
-//on click listener for the upload photo button, this is not where the image is displayed, just the picker
+
+        // upload button only opens the picker, the photo is shown in choosePhoto above
         uploadPhotoBtn.setOnClickListener {
             // only show image files
             choosePhoto.launch(arrayOf("image/*"))
         }
 
-
-
-
-        // Populate existing drink information when editing
+        // fill in the saved drink when editing. skipped after a rotation since the fields keep their text
         if (editMode && savedInstanceState == null) {
             val savedUri = intent.getStringExtra("photo_uri")
-            if (savedUri != null)
-            {
+            if (savedUri != null) {
                 showPhoto(Uri.parse(savedUri))
             }
 
-
             drink_NameInput.setText(intent.getStringExtra("drink_NameInput"))
             cafe_Name.setText(intent.getStringExtra("cafe_name"))
+            // always two decimals, so 5.5 shows as 5.50
             price_Input.setText(
-                intent.getDoubleExtra("price_Input", 0.0).toString()
+                String.format(Locale.US, "%.2f", intent.getDoubleExtra("price_Input", 0.0))
             )
             drink_rating.setText(
                 intent.getIntExtra("drink_rating", 0).toString()
@@ -230,6 +222,7 @@ class AddDrinkActivity : AppCompatActivity() {
             switchSelection.isChecked =
                 intent.getBooleanExtra("switchSelection", false)
 
+            // pick the saved drink type in the spinner
             val savedType = intent.getStringExtra("drink_typeSpinner")
             val typePosition = Drink.TYPES.indexOf(savedType)
 
@@ -237,6 +230,7 @@ class AddDrinkActivity : AppCompatActivity() {
                 drink_typeSpinner.setSelection(typePosition)
             }
 
+            // check the chips for the saved allergens
             val savedAllergens =
                 intent.getStringArrayListExtra("allergen_Group")
                     ?: arrayListOf<String>()
@@ -247,19 +241,20 @@ class AddDrinkActivity : AppCompatActivity() {
             }
         }
 
+        // edit mode uses the same form, just with a different title and button
         if (editMode) {
             findViewById<TextView>(R.id.formTitle).text = "Edit Drink"
             save_Button.text = "Save Changes"
         }
 
-        // Cancel the form and return without saving a drink
+        // cancel closes the form without saving anything
         cancel_Button.setOnClickListener {
             setResult(RESULT_CANCELED)
             finish()
         }
 
         save_Button.setOnClickListener {
-           //all input checks for add drink form
+            // all input checks for add drink form, stops at the first field that's missing
             if (isSelectionEmpty(drink_NameInput)) {
                 drink_NameInput.error = "Please enter a drink name!"
                 return@setOnClickListener
@@ -278,7 +273,7 @@ class AddDrinkActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-        //collecting all the input from the user to send over to main activity
+            // collecting all the input from the user to send over to main activity
             val drinkName = drink_NameInput.text.toString().trim()
             val cafeName = cafe_Name.text.toString().trim()
             val price = price_Input.text.toString().toDoubleOrNull()
@@ -286,18 +281,21 @@ class AddDrinkActivity : AppCompatActivity() {
             val rating = drink_rating.text.toString().toIntOrNull()
             val notes = notes_Input.text.toString().trim()
             val selectedAllergens = allergen_Group.checkedChipIds.map { id ->
-               findViewById<Chip>(id).text.toString()
-           }
+                findViewById<Chip>(id).text.toString()
+            }
             val woa = switchSelection.isChecked
+
+            // rating has to be 1 to 5 and price has to be a real number above 0
             if (rating == null || rating !in 1..5){
                 drink_rating.error = "Please enter a value 1-5!"
                 return@setOnClickListener
             }
             if (price == null || price <= 0) {
-                    price_Input.error = "Please enter a valid price!"
-                    return@setOnClickListener
-                }
+                price_Input.error = "Please enter a valid price!"
+                return@setOnClickListener
+            }
 
+            // pack the drink into an intent and send it back to whichever screen opened the form
             val selectionsIntent = Intent()
             selectionsIntent.putExtra("drink_NameInput",drinkName)
             selectionsIntent.putExtra("photo_uri", selectedPhotoUri?.toString())
@@ -312,14 +310,13 @@ class AddDrinkActivity : AppCompatActivity() {
                 ArrayList(selectedAllergens)
             )
 
-            setResult(RESULT_OK,selectionsIntent)
+            setResult(RESULT_OK, selectionsIntent)
             finish()
-            }
         }
-
     }
 
-    //helper function for input checks, ensures that every required field is filled out
+    // helper function for input checks, true if the field is empty or only spaces
     private fun isSelectionEmpty(input: EditText): Boolean {
         return input.text.toString().trim().isEmpty()
     }
+}
