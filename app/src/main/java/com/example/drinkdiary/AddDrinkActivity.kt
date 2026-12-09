@@ -62,7 +62,7 @@ class AddDrinkActivity : AppCompatActivity() {
     }
 
     // copies a picked photo into our own folder and returns the copy, or null if it failed
-    private fun copyPhototoStorage(sourceUri: Uri): Uri? {
+    private fun copyPhotoToStorage(sourceUri: Uri): Uri? {
         return try {
             // random filename so photos never overwrite each other
             val dst = File(photoFolder(), "drink_${UUID.randomUUID()}")
@@ -184,7 +184,7 @@ class AddDrinkActivity : AppCompatActivity() {
         ) { uri ->
             if (uri != null) {
 
-                val lclUri = copyPhototoStorage(uri)
+                val lclUri = copyPhotoToStorage(uri)
                 if (lclUri != null) {
                     // save our own copy, the picker link stops working after the app closes
                     showPhoto(lclUri)
