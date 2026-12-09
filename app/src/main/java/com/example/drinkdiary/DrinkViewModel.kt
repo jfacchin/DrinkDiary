@@ -29,10 +29,12 @@ class DrinkViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    // saves changes to a drink that already exists
     fun updateDrink(drink: Drink) {
         viewModelScope.launch { repository.update(drink) }
     }
 
+    // removes the drink from the database
     fun deleteDrink(drink: Drink) {
         viewModelScope.launch { repository.delete(drink) }
     }

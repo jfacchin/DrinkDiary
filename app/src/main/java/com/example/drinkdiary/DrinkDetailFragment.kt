@@ -14,13 +14,15 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
+// shows everything saved for one drink, plus edit, share and delete
 class DrinkDetailFragment : Fragment(R.layout.fragment_drink_detail) {
 
     private val viewModel: DrinkViewModel by activityViewModels()
 
-    private var selectedDrink: com.example.drinkdiary.data.Drink? = null
+    // the drink on screen, kept so the edit result can update it
+    private var selectedDrink: Drink? = null
 
-    // Receive edited drink information and update the existing record
+    // gets the edited drink back from the form and updates the same record
     private val editDrinkLauncher =
         registerForActivityResult(
             ActivityResultContracts.StartActivityForResult()
@@ -32,6 +34,7 @@ class DrinkDetailFragment : Fragment(R.layout.fragment_drink_detail) {
                 data == null || originalDrink == null
             ) return@registerForActivityResult
 
+            // copy() keeps the same id, so this updates the drink instead of adding a new one
             val updatedDrink = originalDrink.copy(
                 name = data.getStringExtra("drink_NameInput").orEmpty(),
                 type = data.getStringExtra("drink_typeSpinner").orEmpty(),
@@ -54,10 +57,10 @@ class DrinkDetailFragment : Fragment(R.layout.fragment_drink_detail) {
 
         val binding = FragmentDrinkDetailBinding.bind(view)
 
-        // Get the selected drink ID
+        // id sent from the list or the details button
         val drinkId = arguments?.getLong("drinkId") ?: 0L
 
-        // Return to the diary list
+        // back to the diary list
         binding.btnBack.setOnClickListener {
             if (parentFragmentManager.backStackEntryCount > 0) {
                 parentFragmentManager.popBackStack()
@@ -68,20 +71,22 @@ class DrinkDetailFragment : Fragment(R.layout.fragment_drink_detail) {
             }
         }
 
+        // no id was sent, so there's nothing to show
         if (drinkId == 0L) {
             binding.detailName.text = "Select a drink from your diary"
             return
         }
 
-        // Retrieve the selected drink from the database
+        // load the drink from the database, this runs again whenever it's edited
         viewModel.getDrink(drinkId).observe(viewLifecycleOwner) { drink ->
 
+            // happens for a moment right after the drink is deleted
             if (drink == null) {
                 binding.detailName.text = "Drink not found"
                 return@observe
             }
 
-            // Confirm before deleting the selected drink
+            // ask first so a drink isn't deleted by accident
             binding.buttonDeleteDrink.setOnClickListener {
                 AlertDialog.Builder(requireContext())
                     .setTitle("Delete Drink")
@@ -96,7 +101,7 @@ class DrinkDetailFragment : Fragment(R.layout.fragment_drink_detail) {
 
             selectedDrink = drink
 
-// Open the form with the existing drink information
+            // open the same add form, filled in with this drink's info
             binding.buttonEditDrink.setOnClickListener {
                 val intent = Intent(requireContext(), AddDrinkActivity::class.java)
 
@@ -122,6 +127,7 @@ class DrinkDetailFragment : Fragment(R.layout.fragment_drink_detail) {
             // share opens the phone's share menu with this drink's info
             binding.buttonShareDrink.setOnClickListener { shareDrink(drink) }
 
+            // fill in the details on screen
             binding.detailName.text = drink.name
             binding.detailCafe.text = "Cafe: ${drink.cafe}"
             binding.detailType.text = "Type: ${drink.type}"
@@ -130,6 +136,7 @@ class DrinkDetailFragment : Fragment(R.layout.fragment_drink_detail) {
                 Locale.US, "Price: $%.2f", drink.price
             )
 
+            // filled stars for the rating, empty stars for the rest of the 5
             val rating = drink.rating.coerceIn(0, 5)
 
             binding.detailRating.text =
@@ -149,8 +156,7 @@ class DrinkDetailFragment : Fragment(R.layout.fragment_drink_detail) {
             binding.detailNotes.text =
                 "Notes: ${drink.notes.ifBlank { "No notes added" }}"
 
-
-            // Display the saved photo if available
+            // show the saved photo, or hide the photo box if there isn't one
             if (!drink.photoUri.isNullOrBlank()) {
                 binding.detailPhoto.visibility = View.VISIBLE
                 binding.detailPhoto.setImageURI(Uri.parse(drink.photoUri))
@@ -158,7 +164,7 @@ class DrinkDetailFragment : Fragment(R.layout.fragment_drink_detail) {
                 binding.detailPhoto.visibility = View.GONE
             }
 
-            // Format the date the drink was added
+            // the date the drink was added, like "December 06, 2026"
             val dateFormat = SimpleDateFormat(
                 "MMMM dd, yyyy", Locale.US
             )

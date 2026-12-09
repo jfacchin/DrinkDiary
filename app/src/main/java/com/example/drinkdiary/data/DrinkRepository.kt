@@ -19,5 +19,6 @@ class DrinkRepository(private val drinkDao: DrinkDao) {
     // overwrites the drink with the same id
     suspend fun update(drink: Drink) = drinkDao.update(drink)
 
+    // removes the drink from the database
     suspend fun delete(drink: Drink) = drinkDao.delete(drink)
 }
